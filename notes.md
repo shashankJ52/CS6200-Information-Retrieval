@@ -34,3 +34,28 @@ are stretched (amplifying noise), and DPP will fail the same way since
 it reads the same matrix.
 
 Confirmed for MMR at both raw and stretched similarity.
+
+## q10 — the one query where MMR helps, and why it stops there
+
+Facet separation: d = 3.08, seven times any other query. Weights /
+prompts / embeddings are three physically different mechanisms and
+SPECTER2 encodes that distinction clearly.
+
+MMR raises alpha-NDCG 0.593 -> 0.612, identically at every lambda,
+raw and stretched. The diff shows exactly one meaningful move:
+Ego-VPA (the only [0,0,1] paper in the top 10) from rank 3 to rank 2.
+The other six changed slots swap [1,0,0] papers for each other and
+contribute nothing.
+
+Lambda-invariance is explained by the pool, not the algorithm:
+  34 relevant documents    F1: 33    F2: 1    F3: 2
+
+There is one F2 paper and two F3 papers in the entire 38-document pool.
+S-recall is pinned at 0.667 for every system because the single F2
+paper never reaches the top 10. A perfect diversifier could not do
+much better.
+
+Three ceilings, separately measured:
+  algorithm       sound — found the only available move
+  representation  adequate here (d=3.08), weak elsewhere (median 0.31)
+  candidate pool  monolithic — 97% of relevant docs cover one facet

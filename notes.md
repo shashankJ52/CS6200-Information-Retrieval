@@ -87,3 +87,29 @@ baseline of 0.593. Two algorithms, five settings, identical result —
 the pool allows exactly one beneficial move. DPP pays more NDCG for it
 (0.855 vs 0.905), so MMR is the better choice on this query despite the
 better average curve.
+
+## Bootstrap results (milestone A3)
+
+10,000 resamples over queries, paired, seed 20261203.
+
+Clears zero:
+  decomp vs bm25      +0.1937  [+0.0847, +0.3196]   13/17 queries
+  concat vs bm25      +0.1660  [+0.0620, +0.2907]   13/17
+  mmr_l05 vs bm25     -0.0260  [-0.0524, -0.0061]    5/17
+  dpp_t09 vs bm25     -0.0359  [-0.0630, -0.0102]    5/17
+
+Includes zero:
+  decomp vs concat    +0.0277  [-0.0132, +0.0712]   10/17
+  dpp_t09 vs mmr_l05  -0.0098  [-0.0316, +0.0117]    6/17
+
+Two conclusions that change the write-up:
+
+1. Decomposition's structural component is not distinguishable from
+   noise. The ablation shows the gain is vocabulary. Report +0.194 for
+   decomposition over the baseline, but do not claim the structure
+   itself is responsible.
+
+2. DPP and MMR are indistinguishable. Milestone AM1's answer is that
+   two structurally different diversification objectives perform the
+   same here, and both are significantly WORSE than no diversification.
+   The degradation clears zero, so it is a real effect, not noise.

@@ -113,3 +113,39 @@ Two conclusions that change the write-up:
    two structurally different diversification objectives perform the
    same here, and both are significantly WORSE than no diversification.
    The degradation clears zero, so it is a real effect, not noise.
+
+## Facet recovery (milestone A3)
+
+Sub-queries were generated blind: the model saw the query string only.
+A sub-query "reaches" a facet when its own top-5 of the pool contains a
+relevant document carrying that facet.
+
+  original query alone      73.5% of facets
+  union of sub-queries      94.1%
+  orphans                   3 of 53
+
+All three orphans are pool ceilings, not model failures:
+  q02 F3 System                  0 of 17 relevant docs in pool
+  q05 F3 Benchmark analysis      0 of 4
+  q10 F2 Prompt-based            1 of 34
+
+So effective recovery is 50 of 50 reachable facets. An independent
+decomposition reached every sub-topic the pool contained.
+
+Spearman between recovery gain and alpha-NDCG gain: +0.442.
+The three largest gains are the three queries with the most recovery
+headroom (q05 +0.67 gain -> +0.913 alpha-NDCG; q06 +0.67 -> +0.457;
+q01 +0.50 -> +0.217). Seven queries already at full base recovery
+gained a mean of about +0.09, and four of them lost ground.
+
+Reconciles with the bootstrap rather than contradicting it. The
+bootstrap compared decomp against concat, which share vocabulary and
+differ only in fusion structure; that difference is not significant.
+This correlation relates recovery to improvement over BM25, which
+includes the vocabulary. Conclusion: decomposition helps by generating
+vocabulary that reaches missed sub-topics. How the sub-queries are
+combined afterwards matters much less.
+
+Limitation this exposes: a 20+20 pool from two retrievers contains zero
+documents for some facets the gold standard names. Deeper or wider
+pooling is the fix.

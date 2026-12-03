@@ -59,3 +59,31 @@ Three ceilings, separately measured:
   algorithm       sound — found the only available move
   representation  adequate here (d=3.08), weak elsewhere (median 0.31)
   candidate pool  monolithic — 97% of relevant docs cover one facet
+
+## DPP vs MMR — matched-cost comparison (milestone AM1)
+
+Ranked by NDCG given up relative to the BM25 baseline:
+
+  NDCG lost   system      alpha-NDCG
+     0.0062   dpp_t099      0.6089
+     0.0122   mmr_l08       0.6066
+     0.0413   mmr_l05       0.5886
+     0.0480   dpp_t09       0.5788
+     0.0640   mmr_l02       0.5647
+     0.0698   dpp_t08       0.5692
+     0.0767   mmr_l01       0.5538
+     0.0847   dpp_t05       0.5682
+
+DPP sits above MMR at comparable relevance cost: dpp_t05 gives up 0.085
+NDCG for 0.568 alpha-NDCG where mmr_l01 gives up 0.077 for 0.554.
+Set-level volume is a marginally better objective than pairwise maximum
+distance, consistent with DPP seeing mutual redundancy among three
+documents that no single pair shows.
+
+Both still lose to the baseline at every setting.
+
+q10: mmr_l05, dpp_t09, dpp_t08, dpp_t05 all reach exactly 0.612 from a
+baseline of 0.593. Two algorithms, five settings, identical result —
+the pool allows exactly one beneficial move. DPP pays more NDCG for it
+(0.855 vs 0.905), so MMR is the better choice on this query despite the
+better average curve.

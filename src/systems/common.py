@@ -49,17 +49,35 @@ class Candidates:
     def __len__(self):
         return len(self.doc_ids)
 
-    def similarity(self):
+    def similarity(self, stretch=False):
         """Pairwise cosine similarity between candidates.
 
         Vectors are unit length, so the Gram matrix is the cosine
         similarity directly. The diagonal is forced to exactly 1: float16
         storage leaves norms a fraction off, and a DPP kernel with a
         diagonal slightly below 1 can lose positive-definiteness.
+
+        stretch rescales each query's off-diagonal similarities to span
+        the full [0, 1]. On this corpus raw cosines sit between about
+        0.78 and 0.99, because SPECTER2 places any two papers from the
+        same subfield close together and a pool is by construction one
+        subfield. A novelty penalty drawn from a 0.2-wide band cannot
+        compete with a relevance term normalised to a full 0 to 1, so
+        without stretching the diversifier is penalised by the scale of
+        its own input rather than by the documents.
         """
         S = self.vectors @ self.vectors.T
         np.fill_diagonal(S, 1.0)
-        return np.clip(S, -1.0, 1.0)
+        S = np.clip(S, -1.0, 1.0)
+
+        if stretch and len(S) > 1:
+            off = S[np.triu_indices(len(S), 1)]
+            lo, hi = float(off.min()), float(off.max())
+            if hi - lo > 1e-9:
+                S = (S - lo) / (hi - lo)
+                np.fill_diagonal(S, 1.0)
+                S = np.clip(S, 0.0, 1.0)
+        return S
 
 
 def _query_vectors(texts, cache=EMB_DIR / "query_vectors.npy"):

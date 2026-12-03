@@ -1,0 +1,268 @@
+{
+  "model": "claude-sonnet-5-5",
+  "temperature": null,
+  "temperature_note": "Omitted. Current Claude models deprecate the temperature parameter and reject requests that set it. Reproducibility rests on this committed file, which the retrieval step reads instead of calling the API.",
+  "system": "You split a search query into the distinct sub-questions a complete answer would need to cover. Reply with JSON only.",
+  "prompt_template": "A researcher searched a database of computer science papers for:\n\n\"{query}\"\n\nA good set of results would cover every distinct aspect of this question, not ten papers making the same point. Break the query into the separate sub-questions a thorough answer would address.\n\nUse as many sub-questions as the query genuinely has distinct parts, and no more. Some queries have two; some have five. Do not pad the list to reach a number, and do not merge genuinely different aspects to shorten it.\n\nEach sub-question should be phrased as a search query of its own: a short noun phrase someone would type, not a sentence ending in a question mark.\n\nReply with only this JSON, no other text:\n\n{{\"sub_queries\": [\"...\", \"...\"]}}",
+  "note": "Generated once and committed. The model saw only the query string; no facet definitions, counts or narratives were provided.",
+  "decompositions": [
+    {
+      "query_id": "q01",
+      "query": "memory mechanisms for large language model agents",
+      "sub_queries": [
+        "short-term and working memory in LLM agents context window management",
+        "long-term memory storage and retrieval for LLM agents",
+        "memory architectures for LLM agents episodic semantic procedural",
+        "memory update, consolidation, and forgetting in LLM agents",
+        "reflection and memory summarization for agent self-improvement",
+        "benchmarks and evaluation of LLM agent memory",
+        "multi-agent shared memory and collaboration"
+      ],
+      "n_sub_queries": 7,
+      "n_gold_facets": 4
+    },
+    {
+      "query_id": "q02",
+      "query": "efficient multimodal large language model inference",
+      "sub_queries": [
+        "visual token pruning and compression for multimodal LLMs",
+        "KV cache compression and management in vision-language models",
+        "quantization and low-bit weight compression of multimodal LLMs",
+        "efficient vision encoder and lightweight multimodal architecture design",
+        "speculative decoding and accelerated generation for multimodal models",
+        "efficient long video and high-resolution image understanding inference",
+        "serving systems and hardware deployment of multimodal LLMs on edge devices"
+      ],
+      "n_sub_queries": 7,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q03",
+      "query": "question answering over long visual documents",
+      "sub_queries": [
+        "document visual question answering benchmarks and datasets",
+        "multi-page document understanding",
+        "long-context multimodal models for document inputs",
+        "retrieval-augmented generation over visually rich documents",
+        "layout-aware and OCR-free document understanding models",
+        "evidence localization and page selection in long documents",
+        "efficient processing of high-resolution document images and many pages"
+      ],
+      "n_sub_queries": 7,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q04",
+      "query": "generating code that renders charts diagrams and interfaces",
+      "sub_queries": [
+        "chart-to-code generation from chart images",
+        "text-to-visualization code generation with language models",
+        "diagram generation code (TikZ, SVG, Graphviz, Mermaid)",
+        "UI screenshot to code generation (HTML/CSS)",
+        "GUI code generation from natural language descriptions",
+        "benchmarks and evaluation metrics for visual code generation",
+        "multimodal models for rendering-based code generation",
+        "self-correction of generated visualization code using rendered output feedback"
+      ],
+      "n_sub_queries": 8,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q05",
+      "query": "evaluating llms with fewer benchmark questions",
+      "sub_queries": [
+        "efficient LLM evaluation with reduced benchmark size",
+        "coreset or subset selection for benchmark examples",
+        "item response theory for language model evaluation",
+        "adaptive testing for LLM evaluation",
+        "estimating full benchmark performance from a small sample",
+        "reliability and variance of LLM scores on small evaluation sets",
+        "cost reduction of LLM evaluation compute and inference"
+      ],
+      "n_sub_queries": 7,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q06",
+      "query": "training data selection and augmentation for language models",
+      "sub_queries": [
+        "training data selection methods for language models",
+        "data quality filtering and deduplication for pretraining corpora",
+        "data augmentation techniques for language model training",
+        "synthetic data generation with language models",
+        "data mixture and domain weighting for pretraining",
+        "impact of training data selection on downstream performance and scaling"
+      ],
+      "n_sub_queries": 6,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q07",
+      "query": "aggregation strategies in federated learning",
+      "sub_queries": [
+        "federated averaging FedAvg algorithm and convergence analysis",
+        "aggregation under non-IID heterogeneous client data",
+        "robust aggregation against Byzantine and poisoning attacks",
+        "secure aggregation and privacy-preserving aggregation with cryptography or differential privacy",
+        "communication-efficient aggregation with compression and quantization",
+        "personalized and clustered federated aggregation",
+        "asynchronous and hierarchical aggregation architectures",
+        "adaptive server-side optimization and weighting of client updates"
+      ],
+      "n_sub_queries": 8,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q08",
+      "query": "hallucination in large language models causes detection mitigation",
+      "sub_queries": [
+        "causes of hallucination in large language models",
+        "hallucination detection methods for LLM outputs",
+        "hallucination mitigation techniques in large language models"
+      ],
+      "n_sub_queries": 3,
+      "n_gold_facets": 4
+    },
+    {
+      "query_id": "q09",
+      "query": "attention sinks in transformers",
+      "sub_queries": [
+        "definition and empirical observation of attention sinks in transformer language models",
+        "causes and mechanisms of attention sink emergence during training",
+        "role of initial tokens and softmax normalization in attention sinks",
+        "attention sinks in streaming inference and KV cache eviction for long context",
+        "attention sinks in vision transformers and register tokens",
+        "massive activations and outlier features related to attention sinks",
+        "mitigating or removing attention sinks via architecture or training changes",
+        "attention sinks impact on quantization and model compression"
+      ],
+      "n_sub_queries": 8,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q10",
+      "query": "parameter efficient adaptation of language models to new tasks",
+      "sub_queries": [
+        "low-rank adaptation LoRA for large language models",
+        "adapter modules for transfer learning in NLP",
+        "prompt tuning and prefix tuning",
+        "selective or sparse fine-tuning of a subset of model parameters",
+        "comparison of parameter-efficient fine-tuning methods against full fine-tuning",
+        "memory and compute efficient fine-tuning with quantization",
+        "multi-task and continual adaptation with parameter-efficient modules"
+      ],
+      "n_sub_queries": 7,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q11",
+      "query": "test time scaling for reasoning",
+      "sub_queries": [
+        "test-time compute scaling laws for large language models",
+        "chain-of-thought and long reasoning trace generation at inference",
+        "parallel sampling with best-of-N and majority voting",
+        "process reward models and verifiers for search at inference",
+        "tree search and Monte Carlo tree search for LLM reasoning",
+        "reinforcement learning to train models for extended reasoning",
+        "compute-optimal allocation and adaptive inference budget",
+        "efficiency of test-time scaling and overthinking mitigation",
+        "sequential revision and self-refinement at test time"
+      ],
+      "n_sub_queries": 9,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q12",
+      "query": "reducing kv cache memory in llm inference",
+      "sub_queries": [
+        "KV cache quantization and low-bit compression",
+        "KV cache eviction and token pruning",
+        "attention architecture changes to shrink KV cache (multi-query, grouped-query, latent attention)",
+        "paged memory management and KV cache allocation in serving systems",
+        "KV cache offloading to CPU or disk",
+        "low-rank and dimensionality reduction of KV cache",
+        "cross-layer and prefix KV cache sharing"
+      ],
+      "n_sub_queries": 7,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q13",
+      "query": "treating neural network weights as data for learning",
+      "sub_queries": [
+        "neural network weights as input data for learning models",
+        "hypernetworks generating neural network weights",
+        "permutation equivariant architectures for processing weight spaces",
+        "neural network model zoos and weight datasets",
+        "predicting network properties such as accuracy or generalization from weights",
+        "generative models for neural network parameters such as diffusion over weights",
+        "implicit neural representations as data processed in weight space",
+        "learned optimizers and meta-learning over network parameters"
+      ],
+      "n_sub_queries": 8,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q14",
+      "query": "using llms to solve optimization problems",
+      "sub_queries": [
+        "LLMs formulating optimization problems from natural language descriptions",
+        "LLM-generated code for solvers and mathematical programming models",
+        "LLMs as optimizers via prompting and iterative refinement",
+        "LLM-guided evolutionary search and heuristic design for combinatorial optimization",
+        "benchmarks and evaluation of LLM optimization modeling",
+        "fine-tuning and training LLMs for optimization tasks",
+        "limitations and failure modes of LLMs in optimization reasoning"
+      ],
+      "n_sub_queries": 7,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q15",
+      "query": "negative sampling for training dense retrievers",
+      "sub_queries": [
+        "in-batch negatives for dense retrieval training",
+        "hard negative mining strategies for dense retrievers",
+        "asynchronous index refresh ANCE negatives from the current model",
+        "false negatives in dense retrieval training and denoising",
+        "knowledge distillation from cross-encoder to dense retriever with negatives",
+        "contrastive loss and negative sample size effects on dense retrieval",
+        "negative sampling for domain adaptation and zero-shot dense retrieval",
+        "efficient large-scale negative caching and cross-batch negatives"
+      ],
+      "n_sub_queries": 8,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q16",
+      "query": "emotion and mood aware recommender systems",
+      "sub_queries": [
+        "emotion detection from user signals for recommendation",
+        "mood-based music recommendation",
+        "modeling affective state in recommender algorithms",
+        "emotion-aware context-aware recommendation",
+        "evaluating affective recommender systems with user studies",
+        "psychological theories of emotion and mood in recommendation"
+      ],
+      "n_sub_queries": 6,
+      "n_gold_facets": 3
+    },
+    {
+      "query_id": "q17",
+      "query": "generative recommendation",
+      "sub_queries": [
+        "generative recommendation paradigm definition and survey",
+        "semantic ID tokenization for items in generative recommenders",
+        "large language model based recommendation",
+        "autoregressive transformer sequential recommendation generation",
+        "diffusion models for recommendation",
+        "generative retrieval for recommendation vs embedding-based retrieval",
+        "evaluation and benchmarks for generative recommendation",
+        "scaling laws and industrial deployment of generative recommenders",
+        "personalized content generation in recommender systems"
+      ],
+      "n_sub_queries": 9,
+      "n_gold_facets": 3
+    }
+  ]
+}

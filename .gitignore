@@ -24,3 +24,6 @@ data/embeddings/
 data/corpus/corpus.jsonl
 data/pools/
 annotation/*.html
+
+# Editor/session junk
+.Rhistory

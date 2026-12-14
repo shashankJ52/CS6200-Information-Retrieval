@@ -18,22 +18,29 @@ documents and the query would have been dropped.
 
 ## Why diversification fails — the measurement
 
-Pairs of relevant documents within a pool, by whether they share a facet:
+Pairs of relevant documents within a pool, by whether they share a facet.
+Re-run against the frozen qrels (2026-12-14); supersedes an earlier run
+that predated the q16 facet-arity correction.
 
-  share a facet   n=3938   mean cosine 0.9473
-  share none      n= 981   mean cosine 0.9379
-  separation              +0.0094
+  share a facet / share none, pooled over 15 measurable queries
+  (q09 and q17 have no different-facet pairs at all)
 
-Within-pool cosine ranges 0.781 to 0.989, median 0.938. The facet signal
-is 0.0094 against a 0.2 spread — roughly 5% of the available range, and
-pointing the wrong way for a novelty penalty: same-facet pairs are MORE
-similar, so demoting the similar candidate is weakly correct but swamped.
+  n = 4048   same 0.9464   diff 0.9379   gap +0.0085   d +0.41
+
+Within-pool cosine ranges 0.781 to 0.989, median 0.938 (range 0.208). The
+facet signal is 0.0085 against that spread — 4.1% of the available range.
+Same-facet pairs are MORE similar, so a novelty penalty is weakly correct
+in direction and swamped in magnitude. Positive in 14 of 15 queries.
+
+Per query, the gap runs from -0.0016 (q11) to +0.0528 (q10, d=3.08). q10
+is the sole outlier and the sole query where MMR helps at all.
 
 Predicts: MMR fails, fails monotonically, fails worse when similarities
 are stretched (amplifying noise), and DPP will fail the same way since
 it reads the same matrix.
 
-Confirmed for MMR at both raw and stretched similarity.
+Confirmed for MMR at both raw and stretched similarity, and for DPP at
+every theta.
 
 ## q10 — the one query where MMR helps, and why it stops there
 
